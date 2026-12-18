@@ -94,17 +94,13 @@ Measured on an Apple M4 Pro laptop, real websites:
 
 ```mermaid
 flowchart LR
-    A[Web page] -->|"finds CJK text, a paragraph at a time"| B[content.js]
-    B -->|"on-screen text first"| C[background.js]
-    C --> D[Offscreen engine page]
-    D -->|cache hit| B
-    D --> E1[Worker 1]
-    D --> E2[Worker 2]
-    D --> E3[Worker 3]
-    D --> E4[Worker 4]
-    E1 & E2 & E3 & E4 -->|"Bergamot / Marian NMT in WebAssembly"| D
-    D -->|English HTML| B
-    B -->|"updates text in place, watches for new text"| A
+    A[Web page] -->|"CJK paragraphs,<br>on-screen first"| B[content.js]
+    B --> C[background.js]
+    C --> D[Offscreen engine page<br>priority queue + cache]
+    D --> E["4 translation workers<br>Bergamot / Marian in WebAssembly"]
+    E --> D
+    D -->|English| B
+    B -->|"updates text in place,<br>watches for new text"| A
 ```
 
 - **content.js** walks the page, groups text into paragraphs (text plus inline links and formatting) and sends each paragraph as a small piece of HTML, so the engine sees whole sentences and puts links back where they belong. A `MutationObserver` catches every bit of text that shows up later. It edits the existing text nodes instead of rebuilding the page, so sites built with React, Vue and similar keep working.
