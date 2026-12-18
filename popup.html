@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#16181d; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --card:#f6f7f9; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17191e; --fg:#eceef2; --muted:#9aa1ad; --line:#2a2e36; --accent:#5b8cff; --card:#1f2229; } }
+  * { box-sizing: border-box; }
+  body { margin:0; width:300px; font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:14px 16px 10px; border-bottom:1px solid var(--line); }
+  h1 { font-size:14px; margin:0; font-weight:650; }
+  .sub { color:var(--muted); font-size:12px; margin-top:2px; }
+  section { padding:10px 16px; border-bottom:1px solid var(--line); }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; }
+  .row .label { flex:1; }
+  .row .hint { color:var(--muted); font-size:11.5px; }
+  .switch { position:relative; width:34px; height:20px; flex:none; }
+  .switch input { opacity:0; width:0; height:0; position:absolute; }
+  .switch span { position:absolute; inset:0; background:var(--line); border-radius:20px; transition:.15s; cursor:pointer; }
+  .switch span::before { content:""; position:absolute; width:16px; height:16px; left:2px; top:2px; background:#fff; border-radius:50%; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .switch input:checked + span { background:var(--accent); }
+  .switch input:checked + span::before { transform:translateX(14px); }
+  .switch input:disabled + span { opacity:.45; cursor:default; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:7px; padding:6px 10px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; width:100%; padding:8px; font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .lang { display:flex; align-items:center; justify-content:space-between; padding:4px 0; }
+  .lang .state { color:var(--muted); font-size:12px; }
+  .lang .ready { color:#16a34a; }
+  footer { padding:10px 16px 12px; color:var(--muted); font-size:11.5px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>CJK Page Translator</h1>
+    <div class="sub" id="pageStatus">Checking this page…</div>
+  </header>
+  <section>
+    <button class="primary hidden" id="toggleOriginal">Show original</button>
+    <button class="primary hidden" id="translateNow">Translate this page</button>
+    <div class="row" style="margin-top:6px">
+      <div class="label">Translate pages automatically</div>
+      <label class="switch"><input type="checkbox" id="enabled"><span></span></label>
+    </div>
+    <div class="row" id="siteRow">
+      <div class="label">Translate this site<div class="hint" id="host"></div></div>
+      <label class="switch"><input type="checkbox" id="site"><span></span></label>
+    </div>
+  </section>
+  <section>
+    <div class="sub" style="margin:0 0 4px">Languages (built in, offline)</div>
+    <div id="langs"></div>
+  </section>
+  <footer>Runs offline with Mozilla's Firefox Translations models. Page text never leaves your computer.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
